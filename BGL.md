@@ -1,0 +1,7 @@
+# Public anomaly evaluation
+
+Use the [LogHub repository](https://github.com/logpai/loghub) and the official [Zenodo deposit](https://zenodo.org/records/8196385). Cite Jieming Zhu et al., *Loghub: A Large Collection of System Log Datasets for AI-driven Log Analytics*, ISSRE 2023. The deposit permits research and academic use subject to attribution and preservation of the license notice. Retain the original archive with its README. No log files are distributed here.
+
+`python bgl.py` obtains BGL.zip from Zenodo or uses an existing file via `--archive`. The published MD5 is `4452953c470f2d95fcb32d5f6e733f7a`. The pipeline verifies both archive and uncompressed log SHA-256. Each integer epoch maps to one UTC hour. We drop the first and last partial hours, retain empty bins, count every line, and mark an hour positive if any line has a non-dash label. Label availability is restricted to calibration and evaluation. Labels mark recorded alerts and need not correspond to distinct physical failures.
+
+Text features use the message body after skipping nine header fields. Alphabetic tokens of length ≥2 excluding common severity tokens are hashed into 256 bins and L2 normalized within each hour. Status words can remain in past content. No fitted templates or text from the detected hour enter the pre-issued forecast. No event timestamp precedes the running maximum in the verified log. Timestamp order alone does not establish ingestion latency.
