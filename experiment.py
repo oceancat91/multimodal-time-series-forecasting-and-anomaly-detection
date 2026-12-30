@@ -108,7 +108,7 @@ def window(out, origin, labels, counts, day, horizons, start, stop, sources):
     t = np.arange(start, stop - day)
     pred = np.stack(list(out.values()))
     actual = np.log1p(counts[t])
-    score = np.abs(actual[None] - np.log1p(pred[:, t - 1 - origin, :, 0]))
+    score = np.abs(actual[None] - np.log1p(pred[..., 0][:, t - 1 - origin, :]))
     # A robust detector uses a trailing window ending strictly before the detected bin.
     y = np.log1p(counts)
     trailing = np.lib.stride_tricks.sliding_window_view(y, day, axis=0)[t - day]
