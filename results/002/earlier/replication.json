@@ -1,0 +1,26 @@
+{
+  "audit": {
+    "correction_checks": 178848,
+    "dataset": "earlier",
+    "dev": {
+      "alarm_checks": 21120,
+      "bootstrap_comparisons": 63,
+      "max_abs_error": 3.1086244689504383e-15,
+      "numeric_checks": 198
+    },
+    "gate_verified": true,
+    "test": {
+      "alarm_checks": 35640,
+      "bootstrap_comparisons": 63,
+      "max_abs_error": 7.993605777301127e-15,
+      "numeric_checks": 198
+    }
+  },
+  "identical_arrays": 27,
+  "identical_json_sha256": {
+    "dev/metrics.json": "7e2f02d6253de28efaef7bf0ae66239e8fc0ca4fa130668298c9ab8fe7a7f142",
+    "dev/report.json": "d7d0de3259fb1b07c993ee749892c3ffbf9d5d974c8539f66d85019fc36f7ec4",
+    "test/metrics.json": "b23545948b4224899f54d9ad42003f38c95a881e9516ec57192a44bf4c95f8eb",
+    "test/report.json": "a403f00a68c8de41309f82fcff62967c8d311663d228b94e65e03d44a47c31b0"
+  }
+}

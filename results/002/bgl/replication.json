@@ -1,0 +1,25 @@
+{
+  "audit": {
+    "correction_checks": 108213,
+    "dataset": "bgl",
+    "dev": {
+      "alarm_checks": 13482,
+      "bootstrap_comparisons": 51,
+      "max_abs_error": 1.4779288903810084e-12,
+      "numeric_checks": 145
+    },
+    "test": {
+      "alarm_checks": 22770,
+      "bootstrap_comparisons": 51,
+      "max_abs_error": 7.958078640513122e-13,
+      "numeric_checks": 192
+    }
+  },
+  "identical_arrays": 27,
+  "identical_json_sha256": {
+    "dev/metrics.json": "ffa5e5f1a89596742fed0a6eda2611aaeacce6f73284e0a32dea94c3c8d59b10",
+    "dev/report.json": "68055b172a74ca4b5101f193290415a1a5da678231e9948f1fd70dc4d9fa0f38",
+    "test/metrics.json": "9c951833f30f4d2ef091a55e1541d0309bc5f8c820fffad43ef1e3d99b0edc23",
+    "test/report.json": "8cfea91a54164400359fcd6458e52800415c250ce2f4118c9b15b3a6afa5acff"
+  }
+}

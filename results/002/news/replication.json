@@ -1,0 +1,25 @@
+{
+  "audit": {
+    "correction_checks": 309744,
+    "dataset": "news",
+    "dev": {
+      "alarm_checks": 36872,
+      "bootstrap_comparisons": 63,
+      "max_abs_error": 5.773159728050814e-15,
+      "numeric_checks": 264
+    },
+    "test": {
+      "alarm_checks": 62040,
+      "bootstrap_comparisons": 63,
+      "max_abs_error": 9.769962616701378e-15,
+      "numeric_checks": 264
+    }
+  },
+  "identical_arrays": 27,
+  "identical_json_sha256": {
+    "dev/metrics.json": "3bea37ecf8d4bc9b9e1a9e04e9c1861026386124c07029fb1e5eed96a30f16f5",
+    "dev/report.json": "5725f3845be3f6869fd342370077c6dac6d30c58ddd7dfbd45c338796f818c8e",
+    "test/metrics.json": "e03a21ecb2cd08f8bf2c7731905aa63c9943f442af89bd260b3872c3792a42d9",
+    "test/report.json": "e25e22bfdec2d39ac082d5592f7c6a815f7396245422ad3534c0929566d6be87"
+  }
+}
