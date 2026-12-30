@@ -15,7 +15,7 @@ STOP = "2026-08-19"  # exclusive, common complete dates
 WIDTH = 2048
 
 
-def prepare(path, out):
+def prepare(path, out, start=START, stop=STOP, platforms=PLATFORMS):
     with path.open("rb") as raw:
         digest = hashlib.file_digest(raw, "sha256").hexdigest()
     if digest != EXPECTED:
@@ -26,14 +26,14 @@ def prepare(path, out):
         .dt.tz_convert("Asia/Shanghai")
         .dt.tz_localize(None)
     )
-    idx = pd.date_range(START, STOP, freq="2h", inclusive="left")
-    active = (stamp >= START) & (stamp < STOP)
+    idx = pd.date_range(start, stop, freq="2h", inclusive="left")
+    active = (stamp >= start) & (stamp < stop) & frame.platform.isin(platforms)
     frame = frame.loc[active].copy()
     frame["bin"] = idx.get_indexer(stamp[active].dt.floor("2h"))
-    frame["source"] = pd.Index(PLATFORMS).get_indexer(frame.platform)
+    frame["source"] = pd.Index(platforms).get_indexer(frame.platform)
     if not (frame[["bin", "source"]] >= 0).all().all():
         raise ValueError("unknown source or time")
-    shape = (len(idx), len(PLATFORMS))
+    shape = (len(idx), len(platforms))
     counts = np.zeros(shape, dtype=np.int64)
     lengths = np.zeros_like(counts)
     text = np.zeros((*shape, WIDTH), np.float32)
@@ -64,7 +64,7 @@ def prepare(path, out):
         lengths=lengths,
         text=text,
         labels=-np.ones_like(counts),
-        sources=PLATFORMS,
+        sources=platforms,
     )
     print(f"sha256={digest} bins={len(idx)} archived_records={counts.sum(axis=0).tolist()}")
 
@@ -72,6 +72,16 @@ def prepare(path, out):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("archive", type=Path)
-    p.add_argument("--out", type=Path, default=Path(".local/social.npz"))
+    p.add_argument("--out", type=Path)
+    p.add_argument("--earlier", action="store_true")
     args = p.parse_args()
-    prepare(args.archive, args.out)
+    if args.earlier:
+        prepare(
+            args.archive,
+            args.out or Path(".local/earlier.npz"),
+            "2025-07-01",
+            "2026-01-01",
+            ("bilibili", "weibo", "xhs"),
+        )
+    else:
+        prepare(args.archive, args.out or Path(".local/social.npz"))
