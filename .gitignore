@@ -1,0 +1,16 @@
+.local/
+.env*
+.venv*/
+__pycache__/
+*.py[cod]
+*.npz
+*.log
+*.zip
+*.gz
+*.parquet
+*.pkl
+*.joblib
+.pytest_cache/
+.ruff_cache/
+data/
+raw/
