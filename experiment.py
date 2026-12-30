@@ -125,6 +125,7 @@ def window(out, origin, labels, counts, day, horizons, start, stop, sources):
         "labels": labels[t],
         "alarm": score,
         "origin": t,
+        "previous": pred[:, start - 1 - origin, :, 0],
     }
 
 
